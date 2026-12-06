@@ -1,0 +1,47 @@
+[project]
+name = "complaints-platform"
+version = "0.1.0"
+description = "Serverless AWS pipeline: CFPB complaint narratives -> Iceberg lake -> Bedrock batch enrichment -> RAG."
+requires-python = ">=3.11"
+license = "Apache-2.0"
+# Lambda code uses only the standard library plus boto3 (built into the Lambda Python runtime),
+# so the Lambda zip needs no third-party layer. Everything else here is for local scripts and tests.
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "boto3>=1.35",
+    "duckdb>=1.1",
+    "pyyaml>=6.0",
+    "jsonschema>=4.23",
+    "pytest>=8.3",
+    "moto[s3]>=5.0",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra -q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "PL", "RUF"]
+ignore = ["PLR0913", "PLR2004"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["common", "ingest", "transform", "enrich", "evaluate", "conftest"]
+
+[tool.ruff.format]
+quote-style = "double"

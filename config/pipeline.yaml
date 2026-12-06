@@ -1,0 +1,36 @@
+# Pipeline settings: the single source of truth.
+# - Local scripts read this file directly.
+# - Terraform reads it (yamldecode) and passes values to Lambda as environment variables,
+#   so Lambda code only reads env vars and needs no YAML library.
+
+project: complaints-platform
+region: us-east-2  # the university SCP allows only us-east-2
+
+source:
+  # NHTSA ODI complaints flat files. Layout: https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt
+  base_url: https://static.nhtsa.gov/odi/ffdd/cmpl
+  # V = vehicle. Tires (T), equipment (E) and child seats (C) use different component lists.
+  product_types: [V]
+  # Personal data dropped before anything is written to S3.
+  drop_fields: [VEHICLE_OPERATOR, DEALER_TEL]
+
+ingest:
+  # A received date keeps growing for a few days after it happens. Process run_date - lag_days.
+  lag_days: 7
+  # Caps are counted in complaints (distinct ODINO), not rows.
+  max_records_per_run: 500
+  max_total_records: 5000
+  lambda_memory_mb: 1024
+  lambda_timeout_seconds: 300
+
+lake:
+  bronze_prefix: bronze/complaints/
+  components_key: artifacts/config/components.json   # config/components.yaml, uploaded as JSON by Terraform
+
+silver:
+  database: complaints_platform     # Glue Data Catalog database (also used by Athena)
+  table: complaints_silver
+  location_prefix: silver/          # Iceberg data + metadata live under s3://<bucket>/silver/<table>/
+  glue_version: "6.0"               # Spark 4.1.1, Python 3.13, Iceberg 1.11.0 (checked 2026-12-02)
+  workers: 2                        # G.1X, the minimum (2 DPUs)
+  timeout_minutes: 10
