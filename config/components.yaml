@@ -1,0 +1,82 @@
+# Component taxonomy, version 1 (draft, built from the 2025-2026 NHTSA file on 2026-11-26).
+#
+# NHTSA's COMPDESC looks like "ENGINE:COOLING SYSTEM". We take the top level (before the first ":")
+# and map it to a smaller set of groups, because NHTSA's top-level names overlap
+# (e.g. "ENGINE" and "ENGINE AND ENGINE COOLING").
+#
+# Used by: the silver transform (component_groups), the prompt and JSON Schema enum, and evaluation.
+# Raw names not listed here map to UNKNOWN OR OTHER and are logged, so new NHTSA names get noticed.
+#
+# Row counts in comments are from that file (all product types), to show why groups exist.
+
+version: 1
+fallback_group: UNKNOWN OR OTHER
+
+groups:
+  ENGINE:
+    - ENGINE                          # 34804
+    - ENGINE AND ENGINE COOLING       #  4909
+  ELECTRICAL SYSTEM:
+    - ELECTRICAL SYSTEM               # 30269
+  POWER TRAIN:
+    - POWER TRAIN                     # 25304
+  DRIVER ASSISTANCE:
+    - FORWARD COLLISION AVOIDANCE     # 11708
+    - BACK OVER PREVENTION            #  4973
+    - LANE DEPARTURE                  #  4003
+  STEERING:
+    - STEERING                        # 11152
+  BRAKES:
+    - SERVICE BRAKES                  # 10992
+    - SERVICE BRAKES, HYDRAULIC       #  2438
+    - SERVICE BRAKES, AIR             #    46
+    - SERVICE BRAKES, ELECTRIC        #    10
+    - SERVICE BRAKES, HYDRAULIC; AUTOHOLD BRAKE SYSTEM/BRAKE HOLD   # 9
+    - PARKING BRAKE                   #   147
+  FUEL AND PROPULSION:
+    - FUEL/PROPULSION SYSTEM          # 10577
+    - FUEL SYSTEM, GASOLINE           #  1958
+    - FUEL SYSTEM, DIESEL             #   346
+    - FUEL SYSTEM, OTHER              #    31
+    - HYBRID PROPULSION SYSTEM        #   103
+  STRUCTURE:
+    - STRUCTURE                       #  7398
+    - LATCHES/LOCKS/LINKAGES          #   799
+  AIR BAGS:
+    - AIR BAGS                        #  6011
+  VEHICLE SPEED CONTROL:
+    - VEHICLE SPEED CONTROL           #  5150
+  SUSPENSION:
+    - SUSPENSION                      #  4458
+  LIGHTING:
+    - EXTERIOR LIGHTING               #  3637
+    - INTERIOR LIGHTING               #    11
+  VISIBILITY:
+    - VISIBILITY/WIPER                #  3212
+    - VISIBILITY                      #  1250
+  TIRES AND WHEELS:
+    - TIRES                           #  2637
+    - WHEELS                          #  1697
+  SEATS AND SEAT BELTS:
+    - SEAT BELTS                      #  2384
+    - SEATS                           #  2162
+  CHILD SEAT:                         # car-seat names that appear on vehicle complaints (counts: vehicle rows)
+    - CHILD SEAT                      #    25
+    - Chest Clip, Buckle, Harness     #    92
+    - Carry Handle, Shell, Base       #    57
+    - Insert, Padding                 #    35
+    - Tether, Lower Anchor (on car seat or vehicle)   # 24
+    - I suspect the car seat is counterfeit           #  3
+  STABILITY AND TRACTION CONTROL:
+    - ELECTRONIC STABILITY CONTROL (ESC)   # 208
+    - TRACTION CONTROL SYSTEM         #    64
+  UNKNOWN OR OTHER:
+    - UNKNOWN OR OTHER                # 21636
+    - EQUIPMENT                       #   633
+    - EQUIPMENT ADAPTIVE/MOBILITY     #    12
+    - COMMUNICATION                   #    21
+    - TRAILER HITCHES                 #    89
+    - FIRERELATED                     #    56 (fire is captured by the FIRE flag instead)
+    - ROLLOVER                        #     1
+    - NONE                            #     2
+    - Other/I am not sure             #    66
